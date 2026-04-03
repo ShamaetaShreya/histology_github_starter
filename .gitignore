@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+
+# Conda
+.conda/
+conda-meta/
+
+# Jupyter
+*.ipynb_checkpoints
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Data and heavy artifacts
+data/
+weights/
+predictions/
+*.h5
+*.hdf5
+*.ckpt
+*.pb
+*.onnx
+*.npy
+*.npz
+*.tif
+*.tiff
+*.png
+*.jpg
+*.jpeg
+*.pdf
+
+# Logs
+*.log
+nohup.out
+
+# IDE
+.vscode/
+.idea/

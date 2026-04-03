@@ -1,0 +1,43 @@
+cff-version: 1.2.0
+title: "Enhancing Histological Cancer Cell Detection: Integrating XAI with Deep Learning for Improved Accuracy, Interpretability, and Clinical Trust"
+message: "If you use this repository, please cite the associated manuscript."
+type: software
+authors:
+  - family-names: Roy
+    given-names: Apurba
+  - family-names: Paul Gupta
+    given-names: Shamaeta
+  - family-names: Islam
+    given-names: Muhaiminul
+  - family-names: Arman
+    given-names: Shifat E.
+  - family-names: Azad
+    given-names: AKM
+  - family-names: Alotaibi
+    given-names: Naif
+  - family-names: Soliman Al-Moisheer
+    given-names: Asmaa
+  - family-names: Alyami
+    given-names: Salem
+  - family-names: Shah
+    given-names: Md. Salahuddin
+  - family-names: Hasan
+    given-names: Md Mehedi
+keywords:
+  - histopathology
+  - cancer detection
+  - explainable ai
+  - grad-cam
+  - lime
+  - shap
+  - super-resolution
+  - resnet50
+  - vgg16
+  - inceptionv3
+abstract: >
+  This repository accompanies a manuscript on histological cancer cell detection
+  integrating deep learning, explainable AI, and 4× UltraSharp super-resolution.
+  The manuscript evaluates ResNet50, VGG16, and InceptionV3 with Grad-CAM,
+  LIME, and SHAP, alongside clinical validation and a human trust study.
+repository-code: "https://github.com/USERNAME/REPOSITORY"
+license: "SEE LICENSE IN REPOSITORY"
