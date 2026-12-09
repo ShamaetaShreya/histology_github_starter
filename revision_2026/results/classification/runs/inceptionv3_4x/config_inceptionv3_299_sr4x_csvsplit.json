@@ -1,0 +1,25 @@
+{
+    "run_name": "inceptionv3_299_sr4x_csvsplit",
+    "img_size": [
+        299,
+        299
+    ],
+    "batch_size": 32,
+    "seed": 42,
+    "epochs_stage1": 8,
+    "lr_stage1": 0.001,
+    "epochs_stage2": 12,
+    "lr_stage2": 1e-05,
+    "unfreeze_last_layers": 80,
+    "monitor": "val_loss",
+    "val_split_from_train": 0.2,
+    "train_dir": "/path/to/project/data/pcam_raw/train_full_output",
+    "test_dir": "/path/to/project/data/pcam_raw/test_full_output",
+    "train_csv": "/path/to/project/data/pcam_raw/split_train_80.csv",
+    "test_csv": "/path/to/project/data/pcam_raw/split_test_80.csv",
+    "n_train": 140816,
+    "n_val": 35204,
+    "n_test": 44005,
+    "trainable_layers": 8,
+    "tf_version": "2.13.1"
+}

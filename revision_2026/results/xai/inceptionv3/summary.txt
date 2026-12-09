@@ -1,0 +1,44 @@
+InceptionV3 XAI evaluation: 200 hold-out patches (100 malignant), same patches for native and 4x UltraSharp.
+Explanations target: true class. ROI = central 32x32 px of the 96x96 patch (random-map ROI energy ~ 0.110).
+
+--- gradcam
+  deletion_auc       native 0.625±0.372 | 4x 0.638±0.353 | diff +0.013 [-0.002, +0.029] | p=0.498, Holm p=1 (no) favours native
+  insertion_auc      native 0.796±0.240 | 4x 0.780±0.245 | diff -0.016 [-0.033, +0.001] | p=0.0567, Holm p=0.68 (no) favours native
+  roi_energy         native 0.116±0.082 | 4x 0.104±0.079 | diff -0.012 [-0.024, +0.001] | p=0.136, Holm p=1 (no) favours native
+  pointing_hit       native 0.061±0.240 | 4x 0.071±0.258 | diff +0.010 [-0.051, +0.061] | p=1, Holm p=1 (no) favours 4x
+  stability_pearson  native 0.822±0.164 | 4x 0.819±0.155 | diff -0.003 [-0.027, +0.022] | p=0.196, Holm p=1 (no) favours native
+--- lime
+  deletion_auc       native 0.532±0.371 | 4x 0.550±0.377 | diff +0.019 [-0.000, +0.039] | p=0.12, Holm p=1 (no) favours native
+  insertion_auc      native 0.659±0.259 | 4x 0.738±0.234 | diff +0.080 [+0.055, +0.106] | p=4.1e-09, Holm p=1.07e-07 (yes) favours 4x
+  roi_energy         native 0.131±0.056 | 4x 0.151±0.077 | diff +0.020 [+0.004, +0.036] | p=0.0197, Holm p=0.336 (no) favours 4x
+  pointing_hit       native 0.170±0.378 | 4x 0.240±0.429 | diff +0.070 [-0.030, +0.180] | p=0.265, Holm p=1 (no) favours 4x
+  stability_pearson  native 0.567±0.261 | 4x 0.667±0.220 | diff +0.100 [+0.061, +0.140] | p=1.09e-06, Holm p=2.51e-05 (yes) favours 4x
+--- shap
+  deletion_auc       native 0.592±0.289 | 4x 0.458±0.359 | diff -0.133 [-0.175, -0.095] | p=8.04e-08, Holm p=2.01e-06 (yes) favours 4x
+  insertion_auc      native 0.801±0.172 | 4x 0.885±0.123 | diff +0.084 [+0.068, +0.101] | p=1.38e-13, Holm p=3.87e-12 (yes) favours 4x
+  roi_energy         native 0.126±0.020 | 4x 0.132±0.021 | diff +0.006 [+0.003, +0.009] | p=4.04e-05, Holm p=0.000888 (yes) favours 4x
+  pointing_hit       native 0.180±0.386 | 4x 0.110±0.314 | diff -0.070 [-0.160, +0.010] | p=0.189, Holm p=1 (no) favours native
+  stability_pearson  native 0.212±0.068 | 4x 0.222±0.077 | diff +0.010 [+0.004, +0.016] | p=0.0011, Holm p=0.022 (yes) favours 4x
+--- random
+  deletion_auc       native 0.743±0.251 | 4x 0.743±0.287 | diff -0.000 [-0.032, +0.031] | p=0.894, Holm p=1 (no) favours 4x
+  insertion_auc      native 0.767±0.228 | 4x 0.794±0.211 | diff +0.027 [-0.000, +0.054] | p=0.0442, Holm p=0.575 (no) favours 4x
+
+Between methods (pairwise Wilcoxon, Holm within model x metric):
+  native deletion_auc  gradcam 0.625 vs lime 0.532: Holm p=6.86e-17  (Friedman p=1.33e-28)
+  native deletion_auc  gradcam 0.625 vs shap 0.592: Holm p=0.208  (Friedman p=1.33e-28)
+  native deletion_auc  gradcam 0.625 vs random 0.743: Holm p=9.27e-06  (Friedman p=1.33e-28)
+  native deletion_auc  lime 0.532 vs shap 0.592: Holm p=0.0221  (Friedman p=1.33e-28)
+  native deletion_auc  lime 0.532 vs random 0.743: Holm p=4.35e-15  (Friedman p=1.33e-28)
+  native deletion_auc  shap 0.592 vs random 0.743: Holm p=5.66e-26  (Friedman p=1.33e-28)
+  native roi_energy    gradcam 0.115 vs lime 0.131: Holm p=0.00502  (Friedman p=0.000462)
+  native roi_energy    gradcam 0.115 vs shap 0.126: Holm p=0.0149  (Friedman p=0.000462)
+  native roi_energy    lime 0.131 vs shap 0.126: Holm p=0.672  (Friedman p=0.000462)
+  sr4x   deletion_auc  gradcam 0.638 vs lime 0.550: Holm p=3.49e-18  (Friedman p=4.85e-69)
+  sr4x   deletion_auc  gradcam 0.638 vs shap 0.458: Holm p=1.33e-22  (Friedman p=4.85e-69)
+  sr4x   deletion_auc  gradcam 0.638 vs random 0.743: Holm p=8.25e-12  (Friedman p=4.85e-69)
+  sr4x   deletion_auc  lime 0.550 vs shap 0.458: Holm p=4.65e-12  (Friedman p=4.85e-69)
+  sr4x   deletion_auc  lime 0.550 vs random 0.743: Holm p=1.97e-26  (Friedman p=4.85e-69)
+  sr4x   deletion_auc  shap 0.458 vs random 0.743: Holm p=1e-33  (Friedman p=4.85e-69)
+  sr4x   roi_energy    gradcam 0.104 vs lime 0.150: Holm p=4.29e-09  (Friedman p=7.5e-11)
+  sr4x   roi_energy    gradcam 0.104 vs shap 0.132: Holm p=9.98e-06  (Friedman p=7.5e-11)
+  sr4x   roi_energy    lime 0.150 vs shap 0.132: Holm p=0.0305  (Friedman p=7.5e-11)

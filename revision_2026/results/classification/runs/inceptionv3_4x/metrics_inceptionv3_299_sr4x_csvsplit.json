@@ -1,0 +1,37 @@
+{
+    "run_name": "inceptionv3_299_sr4x_csvsplit",
+    "class_names": [
+        "0",
+        "1"
+    ],
+    "img_size": [
+        299,
+        299
+    ],
+    "batch_size": 32,
+    "epochs_stage1": 8,
+    "epochs_stage2": 12,
+    "learning_rate_stage1": 0.001,
+    "learning_rate_stage2": 1e-05,
+    "unfreeze_last_layers": 80,
+    "train_csv": "/path/to/project/data/pcam_raw/split_train_80.csv",
+    "test_csv": "/path/to/project/data/pcam_raw/split_test_80.csv",
+    "save_dir": "/path/to/project/results_inceptionv3_299_sr4x_csvsplit",
+    "best_model_path": "/path/to/project/results_inceptionv3_299_sr4x_csvsplit/inceptionv3_299_sr4x_csvsplit_best.h5",
+    "final_model_path": "/path/to/project/results_inceptionv3_299_sr4x_csvsplit/inceptionv3_299_sr4x_csvsplit_final.h5",
+    "history_json_path": "/path/to/project/results_inceptionv3_299_sr4x_csvsplit/history_inceptionv3_299_sr4x_csvsplit.json",
+    "csv_log_path": "/path/to/project/results_inceptionv3_299_sr4x_csvsplit/training_log_inceptionv3_299_sr4x_csvsplit.csv",
+    "y_true_path": "/path/to/project/results_inceptionv3_299_sr4x_csvsplit/y_true_inceptionv3_299_sr4x_csvsplit.npy",
+    "y_pred_path": "/path/to/project/results_inceptionv3_299_sr4x_csvsplit/y_pred_inceptionv3_299_sr4x_csvsplit.npy",
+    "y_prob_path": "/path/to/project/results_inceptionv3_299_sr4x_csvsplit/y_prob_inceptionv3_299_sr4x_csvsplit.npy",
+    "tn": 25000,
+    "fp": 1182,
+    "fn": 1281,
+    "tp": 16542,
+    "accuracy": 0.9440290876036814,
+    "precision": 0.9333107650643195,
+    "recall": 0.9281265780171688,
+    "f1": 0.930711452443244,
+    "specificity": 0.954854480177221,
+    "auc": 0.9841033816337585
+}

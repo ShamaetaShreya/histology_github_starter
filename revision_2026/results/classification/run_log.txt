@@ -1,0 +1,92 @@
+
+==================== InceptionV3 ====================
+Test patches: 44,005 (malignant 17,823, benign 26,182); matched by image id
+                  native        4x
+Accuracy          0.9548    0.9440
+Sensitivity       0.9334    0.9281
+Specificity       0.9693    0.9549
+Precision         0.9539    0.9333
+Macro F1          0.9529    0.9419
+AUC               0.9885    0.9848
+BCE loss          0.1364    0.1542
+Confusion native: TN=25,378 FP=804 FN=1,187 TP=16,636
+Confusion 4x    : TN=25,000 FP=1,182 FN=1,281 TP=16,542
+
+McNemar                  4x correct   4x wrong
+native correct             40,607      1,407
+native wrong                  935      1,056
+b (native wrong -> 4x correct) = 935 | c (native correct -> 4x wrong) = 1,407 | b - c = -472
+chi2 (continuity-corrected) = 94.72 (uncorrected 95.13); p = < 0.001; exact binomial p = < 0.001
+
+     Metric  Native    Native 95% CI  4x UltraSharp        4x 95% CI  Difference (4x - native)  Difference 95% CI CI excludes 0
+   Accuracy  0.9548 [0.9528, 0.9568]         0.9440 [0.9418, 0.9462]                   -0.0107 [-0.0128, -0.0086]           yes
+Sensitivity  0.9334 [0.9298, 0.9370]         0.9281 [0.9245, 0.9319]                   -0.0053 [-0.0089, -0.0017]           yes
+Specificity  0.9693 [0.9672, 0.9714]         0.9549 [0.9523, 0.9575]                   -0.0144 [-0.0170, -0.0118]           yes
+  Precision  0.9539 [0.9509, 0.9568]         0.9333 [0.9299, 0.9369]                   -0.0206 [-0.0242, -0.0169]           yes
+   Macro F1  0.9529 [0.9509, 0.9550]         0.9419 [0.9396, 0.9441]                   -0.0110 [-0.0131, -0.0088]           yes
+        AUC  0.9885 [0.9876, 0.9893]         0.9848 [0.9839, 0.9858]                   -0.0036 [-0.0045, -0.0028]           yes
+
+InceptionV3, test n = 44,005. 4x UltraSharp vs native: accuracy 94.40% vs 95.48% (difference -0.0107, 95% CI [-0.0128, -0.0086]); sensitivity 92.81% vs 93.34% (95% CI [-0.0089, -0.0017]); specificity 95.49% vs 96.93% (95% CI [-0.0170, -0.0118]); McNemar chi2 = 94.72, b = 935, c = 1407, p < 0.001.
+Saved in /path/to/project/stats_native_vs_4x/inceptionv3
+
+==================== ResNet50 ====================
+Test patches: 44,005 (malignant 17,823, benign 26,182); matched by image id
+                  native        4x
+Accuracy          0.9617    0.9457
+Sensitivity       0.9367    0.9227
+Specificity       0.9787    0.9613
+Precision         0.9677    0.9420
+Macro F1          0.9600    0.9434
+AUC               0.9909    0.9858
+BCE loss          0.1193    0.1501
+Confusion native: TN=25,624 FP=558 FN=1,128 TP=16,695
+Confusion 4x    : TN=25,169 FP=1,013 FN=1,378 TP=16,445
+
+McNemar                  4x correct   4x wrong
+native correct             40,923      1,396
+native wrong                  691        995
+b (native wrong -> 4x correct) = 691 | c (native correct -> 4x wrong) = 1,396 | b - c = -705
+chi2 (continuity-corrected) = 237.48 (uncorrected 238.15); p = < 0.001; exact binomial p = < 0.001
+
+     Metric  Native    Native 95% CI  4x UltraSharp        4x 95% CI  Difference (4x - native)  Difference 95% CI CI excludes 0
+   Accuracy  0.9617 [0.9600, 0.9635]         0.9457 [0.9436, 0.9478]                   -0.0160 [-0.0180, -0.0140]           yes
+Sensitivity  0.9367 [0.9331, 0.9404]         0.9227 [0.9189, 0.9267]                   -0.0140 [-0.0176, -0.0103]           yes
+Specificity  0.9787 [0.9769, 0.9804]         0.9613 [0.9589, 0.9634]                   -0.0174 [-0.0198, -0.0152]           yes
+  Precision  0.9677 [0.9651, 0.9702]         0.9420 [0.9387, 0.9450]                   -0.0257 [-0.0292, -0.0226]           yes
+   Macro F1  0.9600 [0.9582, 0.9619]         0.9434 [0.9413, 0.9456]                   -0.0166 [-0.0187, -0.0145]           yes
+        AUC  0.9909 [0.9902, 0.9917]         0.9858 [0.9849, 0.9866]                   -0.0052 [-0.0059, -0.0045]           yes
+
+ResNet50, test n = 44,005. 4x UltraSharp vs native: accuracy 94.57% vs 96.17% (difference -0.0160, 95% CI [-0.0180, -0.0140]); sensitivity 92.27% vs 93.67% (95% CI [-0.0176, -0.0103]); specificity 96.13% vs 97.87% (95% CI [-0.0198, -0.0152]); McNemar chi2 = 237.48, b = 691, c = 1396, p < 0.001.
+Saved in /path/to/project/stats_native_vs_4x/resnet50
+
+==================== VGG16 ====================
+Test patches: 44,005 (malignant 17,823, benign 26,182); matched by image id
+                  native        4x
+Accuracy          0.9591    0.9520
+Sensitivity       0.9389    0.9326
+Specificity       0.9728    0.9652
+Precision         0.9591    0.9481
+Macro F1          0.9574    0.9501
+AUC               0.9909    0.9876
+BCE loss          0.1155    0.1414
+Confusion native: TN=25,469 FP=713 FN=1,089 TP=16,734
+Confusion 4x    : TN=25,272 FP=910 FN=1,202 TP=16,621
+
+McNemar                  4x correct   4x wrong
+native correct             41,213        990
+native wrong                  680      1,122
+b (native wrong -> 4x correct) = 680 | c (native correct -> 4x wrong) = 990 | b - c = -310
+chi2 (continuity-corrected) = 57.17 (uncorrected 57.54); p = < 0.001; exact binomial p = < 0.001
+
+     Metric  Native    Native 95% CI  4x UltraSharp        4x 95% CI  Difference (4x - native)  Difference 95% CI CI excludes 0
+   Accuracy  0.9591 [0.9571, 0.9609]         0.9520 [0.9501, 0.9541]                   -0.0070 [-0.0088, -0.0053]           yes
+Sensitivity  0.9389 [0.9351, 0.9423]         0.9326 [0.9287, 0.9363]                   -0.0063 [-0.0095, -0.0033]           yes
+Specificity  0.9728 [0.9708, 0.9747]         0.9652 [0.9631, 0.9674]                   -0.0075 [-0.0097, -0.0053]           yes
+  Precision  0.9591 [0.9563, 0.9620]         0.9481 [0.9451, 0.9512]                   -0.0110 [-0.0142, -0.0078]           yes
+   Macro F1  0.9574 [0.9554, 0.9593]         0.9501 [0.9480, 0.9522]                   -0.0073 [-0.0091, -0.0055]           yes
+        AUC  0.9909 [0.9902, 0.9916]         0.9876 [0.9868, 0.9885]                   -0.0033 [-0.0039, -0.0026]           yes
+
+VGG16, test n = 44,005. 4x UltraSharp vs native: accuracy 95.20% vs 95.91% (difference -0.0070, 95% CI [-0.0088, -0.0053]); sensitivity 93.26% vs 93.89% (95% CI [-0.0095, -0.0033]); specificity 96.52% vs 97.28% (95% CI [-0.0097, -0.0053]); McNemar chi2 = 57.17, b = 680, c = 990, p < 0.001.
+Saved in /path/to/project/stats_native_vs_4x/vgg16
+
+Combined tables: /path/to/project/stats_native_vs_4x/ALL_bootstrap.csv, /path/to/project/stats_native_vs_4x/ALL_mcnemar.csv

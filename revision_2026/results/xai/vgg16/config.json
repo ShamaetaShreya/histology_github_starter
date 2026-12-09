@@ -1,0 +1,123 @@
+{
+  "BASE": "/path/to/project",
+  "DATA": "/path/to/project/data/pcam_raw",
+  "MODELS": {
+    "native": [
+      "/path/to/project/results_vgg16_native_2stage/vgg16_native_2stage_best.h5",
+      "/path/to/project/data/pcam_raw/train",
+      "/path/to/project/data/pcam_raw/train",
+      "/path/to/project/results_vgg16_native_2stage/y_prob_vgg16_native_2stage.npy"
+    ],
+    "sr4x": [
+      "/path/to/project/results_vgg16_sr4x_2stage/vgg16_sr4x_2stage_best.h5",
+      "/path/to/project/data/pcam_raw/test_full_output",
+      "/path/to/project/data/pcam_raw/train_full_output",
+      "/path/to/project/results_vgg16_sr4x_2stage/y_prob_vgg16_sr4x_2stage.npy"
+    ]
+  },
+  "TRAIN_CSV": "/path/to/project/data/pcam_raw/split_train_80.csv",
+  "TEST_CSV": "/path/to/project/data/pcam_raw/split_test_80.csv",
+  "OUT_DIR": "/path/to/project/xai_eval_vgg16_v2",
+  "SEED": 2026,
+  "N_PER_CLASS": 100,
+  "TARGET": "true",
+  "LIME_NUM_SAMPLES": 1000,
+  "LIME_SEGMENTER": {
+    "algo_type": "quickshift",
+    "kernel_size": 4,
+    "max_dist": 200,
+    "ratio": 0.2
+  },
+  "LIME_BATCH": 64,
+  "SHAP_BACKGROUND": 50,
+  "SHAP_NSAMPLES": 200,
+  "SHAP_BATCH": 10,
+  "SHAP_BACKEND": "auto",
+  "COMPUTE_STABILITY": true,
+  "DEL_INS_STEPS": 20,
+  "INSERTION_BLUR_SIGMA": 7.491638795986622,
+  "SAVE_MAPS": true,
+  "N_BOOT": 2000,
+  "METHODS": [
+    "gradcam",
+    "lime",
+    "shap"
+  ],
+  "ROI": "slice(75, 149, None)",
+  "MET_FILE": "/path/to/project/xai_eval_vgg16_v2/per_patch_metrics.csv",
+  "CURVE_FILE": "/path/to/project/xai_eval_vgg16_v2/per_patch_curves.csv",
+  "MAP_DIR": "/path/to/project/xai_eval_vgg16_v2/maps",
+  "CONTRIB_FRACTION": 0.2,
+  "CONTRIB_STEP": 4,
+  "HIGHER_BETTER": {
+    "feature_contribution": true,
+    "deletion_auc": false,
+    "deletion_auc_norm": false,
+    "insertion_auc": true,
+    "roi_energy": true,
+    "pointing_hit": true,
+    "roi_out_ratio": true,
+    "stability_pearson": true
+  },
+  "DESCRIPTIVE": [
+    "mean_activation",
+    "sd_activation",
+    "pct_strong",
+    "mean_activation_roi",
+    "entropy"
+  ],
+  "PAPER_ROWS": [
+    [
+      "mean_activation",
+      "Mean Activation",
+      false
+    ],
+    [
+      "sd_activation",
+      "Standard Deviation Activation",
+      false
+    ],
+    [
+      "pct_strong",
+      "Percentage of Strong Activations",
+      true
+    ],
+    [
+      "mean_activation_roi",
+      "Mean Activation in ROI",
+      false
+    ],
+    [
+      "feature_contribution",
+      "Mean Feature Contribution Score",
+      false
+    ]
+  ],
+  "PAPER_EXTRA": [
+    [
+      "deletion_auc",
+      "Deletion AUC (lower = more faithful)"
+    ],
+    [
+      "insertion_auc",
+      "Insertion AUC (higher = more faithful)"
+    ],
+    [
+      "roi_energy",
+      "ROI energy fraction (malignant)"
+    ],
+    [
+      "pointing_hit",
+      "Pointing-game hit rate (malignant)"
+    ],
+    [
+      "stability_pearson",
+      "Flip stability (Pearson r)"
+    ]
+  ],
+  "NAMES": {
+    "gradcam": "Grad-CAM",
+    "lime": "LIME",
+    "shap": "SHAP"
+  }
+}

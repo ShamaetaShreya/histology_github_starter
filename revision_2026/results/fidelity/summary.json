@@ -1,0 +1,236 @@
+{
+  "n_patches": 200,
+  "selection": "/path/to/project/pixel_loss_v3_resnet50/selection.csv",
+  "net_size": 224,
+  "sr_size": 384,
+  "tf_resize": true,
+  "device": "cuda",
+  "gpu": "NVIDIA L4",
+  "strict": true,
+  "ultrasharp_from_saved": true,
+  "saved_vs_true96_dB": {
+    "self_dB": 22.443141344020827,
+    "cross_dB": 9.882209941849363,
+    "margin_dB": 12.560931402171464,
+    "n": 20
+  },
+  "ultrasharp_reproduces_saved_dB": null,
+  "roundtrip": {
+    "all": {
+      "bicubic": {
+        "psnr": 36.09710880727033,
+        "mae": 3.039895403187984,
+        "ssim": 0.9930483368039131,
+        "dE2000": 0.9361872932128609
+      },
+      "4x-UltraSharp": {
+        "psnr": 24.233075825349587,
+        "mae": 12.292717660591006,
+        "ssim": 0.876892309486866,
+        "dE2000": 5.129856794774533
+      },
+      "Real-ESRGAN x4": {
+        "psnr": 25.021971593197165,
+        "mae": 11.365820903819985,
+        "ssim": 0.8884746137261391,
+        "dE2000": 4.471930414140225
+      },
+      "SwinIR-M x4": {
+        "psnr": 25.579063965636315,
+        "mae": 9.93473765425333,
+        "ssim": 0.9410925269126892,
+        "dE2000": 3.1318431753106415
+      }
+    },
+    "roi": {
+      "bicubic": {
+        "psnr": 36.62204695496271,
+        "mae": 3.175863694158397,
+        "ssim": 0.9924819669127465,
+        "dE2000": 0.983570131054148
+      },
+      "4x-UltraSharp": {
+        "psnr": 24.76081497142669,
+        "mae": 12.34756040230568,
+        "ssim": 0.874808414876461,
+        "dE2000": 5.144597261846066
+      },
+      "Real-ESRGAN x4": {
+        "psnr": 25.35121031250461,
+        "mae": 11.412245067983168,
+        "ssim": 0.888133462369442,
+        "dE2000": 4.399805185720324
+      },
+      "SwinIR-M x4": {
+        "psnr": 26.54810615612543,
+        "mae": 10.161121236505824,
+        "ssim": 0.939279911518097,
+        "dE2000": 3.2048932744795455
+      }
+    },
+    "per": {
+      "bicubic": {
+        "psnr": 36.12788458502759,
+        "mae": 3.0228993792221446,
+        "ssim": 0.9930698958039283,
+        "dE2000": 0.9302644455060363
+      },
+      "4x-UltraSharp": {
+        "psnr": 24.23116322612577,
+        "mae": 12.285862450220156,
+        "ssim": 0.8767841598391533,
+        "dE2000": 5.128014222532511
+      },
+      "Real-ESRGAN x4": {
+        "psnr": 25.01496297611754,
+        "mae": 11.360017849272117,
+        "ssim": 0.8880991175770759,
+        "dE2000": 4.480946102440357
+      },
+      "SwinIR-M x4": {
+        "psnr": 25.58948574431257,
+        "mae": 9.906439711419807,
+        "ssim": 0.9412879067659378,
+        "dE2000": 3.1227119432762267
+      }
+    }
+  },
+  "vs_bicubic_384": {
+    "4x-UltraSharp": {
+      "psnr": 20.553564883983924,
+      "ssim": 0.5746300457417965
+    },
+    "Real-ESRGAN x4": {
+      "psnr": 24.224904284137416,
+      "ssim": 0.7631852301955223
+    },
+    "SwinIR-M x4": {
+      "psnr": 20.85266106671049,
+      "ssim": 0.721936551630497
+    }
+  },
+  "wilcoxon": {
+    "Real-ESRGAN x4|psnr_all": {
+      "mean_diff": -0.7888957678475728,
+      "p": 4.1206809286917304e-17,
+      "n": 200
+    },
+    "Real-ESRGAN x4|ssim_all": {
+      "mean_diff": -0.011582304239273072,
+      "p": 3.526369639112786e-12,
+      "n": 200
+    },
+    "Real-ESRGAN x4|psnr_roi": {
+      "mean_diff": -0.5903953410779232,
+      "p": 5.0657070725933796e-12,
+      "n": 200
+    },
+    "Real-ESRGAN x4|ssim_roi": {
+      "mean_diff": -0.013325047492980958,
+      "p": 3.6455432261272917e-09,
+      "n": 200
+    },
+    "SwinIR-M x4|psnr_all": {
+      "mean_diff": -1.3459881402867262,
+      "p": 9.991029006907794e-20,
+      "n": 200
+    },
+    "SwinIR-M x4|ssim_all": {
+      "mean_diff": -0.06420021742582321,
+      "p": 1.4361464127613523e-34,
+      "n": 200
+    },
+    "SwinIR-M x4|psnr_roi": {
+      "mean_diff": -1.7872911846987416,
+      "p": 3.3243033420529213e-18,
+      "n": 200
+    },
+    "SwinIR-M x4|ssim_roi": {
+      "mean_diff": -0.0644714966416359,
+      "p": 1.4361464127613523e-34,
+      "n": 200
+    }
+  },
+  "filters": {
+    "gauss_sigmas": [
+      0.5,
+      0.8,
+      1.1,
+      1.5,
+      2.0,
+      3.0
+    ],
+    "lowpass_cuts": [
+      128,
+      96,
+      64,
+      48,
+      40,
+      32
+    ],
+    "lowpass_soft": 6.0,
+    "sigma1_eq_cut": 71.95800004964259,
+    "best": {
+      "4x-UltraSharp|direct": {
+        "unfiltered_psnr": 23.317461239260133,
+        "control_psnr": 42.71818784573371,
+        "deficit_dB": 19.400726606473576,
+        "best_filter": "lowpass <=64 cyc",
+        "best_psnr": 25.350423675942167,
+        "best_ssim": 0.8946565228700638,
+        "recovered_dB": 2.032962436682034,
+        "recovered_pct": 10.47879534575618
+      },
+      "Real-ESRGAN x4|direct": {
+        "unfiltered_psnr": 24.899357545151833,
+        "control_psnr": 42.71818784573371,
+        "deficit_dB": 17.818830300581876,
+        "best_filter": "lowpass <=64 cyc",
+        "best_psnr": 25.273074838593786,
+        "best_ssim": 0.8910417920351028,
+        "recovered_dB": 0.3737172934419526,
+        "recovered_pct": 2.0973166427750805
+      },
+      "SwinIR-M x4|direct": {
+        "unfiltered_psnr": 23.216898865580273,
+        "control_psnr": 42.71818784573371,
+        "deficit_dB": 19.501288980153436,
+        "best_filter": "gaussian sigma=1.5",
+        "best_psnr": 35.04739432062258,
+        "best_ssim": 0.9919704985618591,
+        "recovered_dB": 11.830495455042307,
+        "recovered_pct": 60.66519739839897
+      },
+      "4x-UltraSharp|net": {
+        "unfiltered_psnr": 24.233075825349587,
+        "control_psnr": 36.09710880727033,
+        "deficit_dB": 11.864032981920744,
+        "best_filter": "lowpass <=64 cyc",
+        "best_psnr": 25.36176312871207,
+        "best_ssim": 0.8903594797849655,
+        "recovered_dB": 1.128687303362483,
+        "recovered_pct": 9.513521288102089
+      },
+      "Real-ESRGAN x4|net": {
+        "unfiltered_psnr": 25.021971593197165,
+        "control_psnr": 36.09710880727033,
+        "deficit_dB": 11.075137214073166,
+        "best_filter": "lowpass <=96 cyc",
+        "best_psnr": 25.146229207846403,
+        "best_ssim": 0.8902150270342827,
+        "recovered_dB": 0.12425761464923823,
+        "recovered_pct": 1.1219510173774119
+      },
+      "SwinIR-M x4|net": {
+        "unfiltered_psnr": 25.579063965636315,
+        "control_psnr": 36.09710880727033,
+        "deficit_dB": 10.518044841634016,
+        "best_filter": "gaussian sigma=1.1",
+        "best_psnr": 35.3726386096459,
+        "best_ssim": 0.9926157155632973,
+        "recovered_dB": 9.793574644009581,
+        "recovered_pct": 93.11212104024568
+      }
+    }
+  }
+}

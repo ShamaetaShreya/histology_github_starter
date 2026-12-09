@@ -1,0 +1,4 @@
+Model,n,correct_both,wrong_both,b_native_wrong_4x_correct,c_native_correct_4x_wrong,b_minus_c,chi2_cc,chi2_uncorrected,p_chi2,p_exact,significant_0.05
+InceptionV3,44005,40607,1056,935,1407,-472,94.72,95.13,< 0.001,< 0.001,yes
+ResNet50,44005,40923,995,691,1396,-705,237.48,238.15,< 0.001,< 0.001,yes
+VGG16,44005,41213,1122,680,990,-310,57.17,57.54,< 0.001,< 0.001,yes

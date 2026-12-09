@@ -1,0 +1,15 @@
+Independently reproducing the sampling rule: rng=default_rng(2026), 100 per class, no replacement
+
+reproduced ids identical to the shipped file: True
+same set of ids (order ignored)          : True
+
+shipped : n=200, malignant=100, benign=100
+row index range in the 44,005 hold-out set: 104 .. 43642
+
+first five shipped ids:
+                                      id  label   row
+25edfca30ae6863a5f9aaeaf2a9b12367c005af5      1 39526
+f0a897aff14c6832258b40b2224738b850379d1a      1 21641
+b3e8c3f6ba947945f296bca5ff8b9a60c9aa78a9      1 42275
+5e2d5707fbd9893e5552e1b5e2e5eac5666ccb52      1 14152
+f3812b3a86a782fc9f11599d6808a972a0c92dc7      1 28106
